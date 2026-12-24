@@ -1,0 +1,9 @@
+.w3-list{display:grid;gap:12px}.w3-kid{border:1px solid #d5dfd9;border-radius:12px;padding:14px}.w3-kid h3{margin:0 0 6px;font-size:1.15rem}.w3-kid p{margin:0 0 10px}
+.w3-facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 12px;padding:0;list-style:none}.w3-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.w3-history{list-style:none;margin:0;padding:0}.w3-history li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #d5dfd9}.w3-history li>div{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}.w3-history small{display:block}
+.w3-state{font-weight:600;white-space:nowrap}.w3-state[data-s=opened]{color:#17633f}.w3-state[data-s=delivered]{color:#7a4b00}.w3-state[data-s=cancelled]{color:#5b6660}
+.w3-review{border:2px solid #17633f;border-radius:12px;padding:14px;margin-top:14px}.w3-review h3{margin-top:0}.w3-review dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}.w3-review dd{margin:0;overflow-wrap:anywhere}
+.w3-lesson{border-top:1px solid #d5dfd9;padding:12px 0}.w3-lesson h3{margin:0 0 6px;font-size:1rem;display:flex;gap:10px;justify-content:space-between}.w3-lesson table{width:100%;border-collapse:collapse}.w3-lesson td{padding:4px 0;vertical-align:top}.w3-lesson td:nth-child(2){text-align:right;white-space:nowrap;padding-left:12px}.w3-lesson td:nth-child(3){text-align:right;padding-left:12px}
+fieldset{border:0;margin:0 0 12px;padding:0}legend{font-weight:600;padding:0;margin-bottom:6px}#w3-learning button,#w3-kids button,#w3-saves button,#w3-history button{min-height:44px}
+.w3-lesson h3 span{white-space:nowrap}
+#w3-password button{min-height:48px}.w3-other{margin:14px 0 0}#send-code,#verify-code{margin-top:14px}

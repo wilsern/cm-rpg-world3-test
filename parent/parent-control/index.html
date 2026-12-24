@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src https://ojmakfxrjsbntujcnssw.supabase.co; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142e28">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="robots" content="noindex">
+  <title>Parent Control · Twin Adventures</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./world3.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <img src="../assets/icons/icon-192.png" width="47" height="47" alt="">
+      <div><p>Twin Adventures</p><h1>Parent Control</h1></div>
+      <button type="button" class="quiet" id="logout" hidden>Sign out</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="message" role="status" aria-live="polite" hidden></p>
+    <section id="login" class="panel auth">
+      <h2>Parent sign-in</h2>
+      <form id="w3-password">
+        <label>Parent email<input type="email" name="email" autocomplete="username" required maxlength="254" placeholder="you@example.com"></label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" required minlength="8" maxlength="200"></label>
+        <button>Sign in</button>
+      </form>
+      <p class="w3-other"><button type="button" class="quiet" id="w3-other" aria-expanded="false" aria-controls="send-code">Use a code from an email instead</button></p>
+      <form id="send-code">
+        <label>Parent email<input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+        <button>Send sign-in code</button>
+      </form>
+      <form id="verify-code" hidden>
+        <label>Code from your email<input name="code" inputmode="numeric" pattern="[0-9]{6,10}" autocomplete="one-time-code" required></label>
+        <button>Sign in</button>
+      </form>
+    </section>
+
+    <div id="dashboard" hidden>
+      <section class="panel" aria-labelledby="tablets-title">
+        <div class="heading">
+          <div><h2 id="tablets-title">Tablets</h2><p id="family-status"></p></div>
+          <button type="button" class="quiet" id="add-tablet" aria-expanded="false" aria-controls="pair">Add tablet</button>
+        </div>
+        <form id="pair" hidden>
+          <p>On the tablet, open the Parent Panel and generate a pairing code.</p>
+          <div class="fields">
+            <label>Tablet name<input name="name" required maxlength="32" placeholder="Tablet 1"></label>
+            <label>Pairing code<input name="code" required maxlength="19" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+          </div>
+          <button>Pair tablet</button>
+        </form>
+        <div id="devices" class="devices"></div>
+      </section>
+
+      <section class="panel" id="w3-children" aria-labelledby="w3-children-title">
+        <div class="heading"><div><h2 id="w3-children-title">Children</h2><p id="w3-channel"></p></div><button type="button" class="quiet" id="w3-add" aria-expanded="false" aria-controls="w3-child-form">Add child</button></div>
+        <form id="w3-child-form" hidden>
+          <label>Nickname, up to 12 letters<input name="label" required maxlength="12" autocomplete="off" placeholder="Star"></label>
+          <p>Use a nickname, not the full name.</p>
+          <button>Add child</button>
+        </form>
+        <div id="w3-kids" class="w3-list"></div>
+      </section>
+
+      <section class="panel" id="w3-gifts" aria-labelledby="w3-gifts-title">
+        <h2 id="w3-gifts-title">Gift Centre</h2>
+        <form id="w3-gift-form">
+          <fieldset><legend>For</legend><div class="checks" id="w3-for"></div></fieldset>
+          <div class="fields">
+            <label>Gift<select name="present"></select></label>
+            <label id="w3-qty">Amount for each child<input name="qty" type="number" inputmode="numeric" min="1" value="50" required></label>
+          </div>
+          <label>Message, up to 80 letters<input name="note" maxlength="80" autocomplete="off" placeholder="Well done!"></label>
+          <button>Check the gift</button>
+        </form>
+        <div id="w3-review" class="w3-review" hidden><h3>Send this gift?</h3><dl></dl><div class="w3-row"><button type="button" id="w3-send">Send gift</button><button type="button" class="quiet" id="w3-back">Change</button></div></div>
+        <h3>Sent gifts</h3>
+        <ul id="w3-history" class="w3-history"></ul>
+      </section>
+
+      <section class="panel" id="w3-learning" aria-labelledby="w3-learning-title">
+        <div class="heading"><h2 id="w3-learning-title">World 3 learning</h2><label>Child<select id="w3-report-child"></select></label></div>
+        <div id="w3-report"></div>
+      </section>
+
+      <section class="panel" id="w3-backups" aria-labelledby="w3-backups-title">
+        <h2 id="w3-backups-title">Saved games</h2>
+        <p>Each tablet keeps its newest ten saves here, and one a day for 14 days. Names and your PIN are never uploaded.</p>
+        <ul id="w3-saves" class="w3-history"></ul>
+        <details id="w3-replace"><summary>A new tablet takes over</summary>
+          <form id="w3-replace-form"><p>Pair the new tablet first. The children, the newest saved game and unopened gifts move to it, and the old tablet is removed.</p>
+            <div class="fields"><label>Old tablet<select name="from"></select></label><label>New tablet<select name="to"></select></label></div><button>Move to the new tablet</button></form>
+        </details>
+      </section>
+
+      <section class="panel" aria-labelledby="controls-title">
+        <h2 id="controls-title">Game controls</h2>
+        <label>Apply to<select id="scope"><option value="">All tablets</option></select></label>
+        <div class="quick-actions">
+          <button type="button" data-command="sleep">Bedtime now</button>
+          <button type="button" data-command="end-sleep" class="quiet">End immediate bedtime</button>
+          <button type="button" data-command="lock" data-value="true">Lock game</button>
+          <button type="button" data-command="lock" data-value="false" class="quiet">Unlock game</button>
+        </div>
+        <form id="extension">
+          <div class="fields">
+            <label>Temporary change<select name="operation"><option value="bed-extra">Delay bedtime</option><option value="play-extra">Add daily playtime</option><option value="bed-skip">Skip one bedtime</option></select></label>
+            <label>Minutes<input name="minutes" type="number" inputmode="numeric" min="1" max="120" value="15" required></label>
+          </div>
+          <button class="quiet">Apply temporary change</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Family schedules</h2>
+        <details>
+          <summary>Bedtime · Malaysia time</summary>
+          <form id="bed-schedule">
+            <div class="checks"><label><input type="checkbox" name="on" checked> Enable bedtime</label><label><input type="checkbox" name="warn" checked> Five-minute warning</label></div>
+            <div class="fields">
+              <label>School night<input type="time" name="school" min="19:00" max="23:59" required value="21:00"></label>
+              <label>Weekend night<input type="time" name="weekend" min="19:00" max="23:59" required value="21:30"></label>
+              <label>Wake-up time<input type="time" name="wake" min="00:00" max="12:00" required value="06:30"></label>
+              <label>Weekend days<select name="days"><option value="sat-sun">Saturday–Sunday</option><option value="fri-sat">Friday–Saturday</option></select></label>
+            </div>
+            <button>Save bedtime</button>
+          </form>
+        </details>
+        <details>
+          <summary>Daily playtime</summary>
+          <form id="play-policy">
+            <p>Set minutes per tablet. Use 0 for unlimited.</p>
+            <div class="fields">
+              <label>Weekday minutes<input type="number" name="weekday" min="0" max="720" value="0" required></label>
+              <label>Weekend minutes<input type="number" name="weekend" min="0" max="720" value="0" required></label>
+              <label>Reset time<input type="time" name="reset" value="00:00" required></label>
+            </div>
+            <button>Save playtime limits</button>
+          </form>
+        </details>
+        <details>
+          <summary>Learning and World 2</summary>
+          <form id="learning">
+            <div class="checks">
+              <label><input type="checkbox" name="math" checked> Maths</label><label><input type="checkbox" name="en" checked> English</label>
+              <label><input type="checkbox" name="ms" checked> Malay</label><label><input type="checkbox" name="zh" checked> Chinese</label>
+              <label><input type="checkbox" name="read" checked> Read aloud</label><label><input type="checkbox" name="rotate"> Rotate subjects</label>
+            </div>
+            <div class="fields">
+              <label>Maximum maths number<select name="max"><option>10</option><option selected>20</option><option>50</option><option>100</option></select></label>
+              <label>Question timer<select name="time"><option value="0">Off</option><option>10</option><option>15</option><option selected>20</option><option>30</option></select></label>
+            </div>
+            <button>Save learning settings to selected tablets</button>
+          </form>
+          <form id="world2">
+            <label class="check"><input type="checkbox" name="on"> Allow Run Away in World 2</label>
+            <button>Save World 2 setting to selected tablets</button>
+          </form>
+        </details>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./dashboard.js"></script>
+  <script type="module" src="./world3.js"></script>
+  <script type="module" src="./login.js"></script>
+</body>
+</html>
