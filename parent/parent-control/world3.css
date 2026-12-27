@@ -7,3 +7,4 @@
 fieldset{border:0;margin:0 0 12px;padding:0}legend{font-weight:600;padding:0;margin-bottom:6px}#w3-learning button,#w3-kids button,#w3-saves button,#w3-history button{min-height:44px}
 .w3-lesson h3 span{white-space:nowrap}
 #w3-password button{min-height:48px}.w3-other{margin:14px 0 0}#send-code,#verify-code{margin-top:14px}
+.w3-chapter{border-top:1px solid #d5dfd9}.w3-chapter summary{min-height:48px;display:flex;gap:10px;align-items:center;justify-content:space-between;cursor:pointer;font-weight:700}.w3-chapter summary::before{content:'▸';flex:none;width:1em}.w3-chapter[open] summary::before{content:'▾'}.w3-chapter summary span{margin-left:auto;font-weight:600;white-space:nowrap}.w3-chapter .w3-lesson{margin-left:4px}

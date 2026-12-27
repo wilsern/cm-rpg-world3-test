@@ -142,7 +142,7 @@ function formatStatus(tablet) {
     rows: {
       Connection: available ? 'Online' : 'Offline',
       'Last seen': tablet.lastSeen ? timeFormat.format(new Date(tablet.lastSeen)) : 'Waiting for first sync',
-      World: ({ forest: 'World 1', island: 'Paradise Island', world2: 'World 2' })[st.world] ?? '—',
+      World: ({ forest: 'World 1', island: 'Paradise Island', world2: 'World 2', desert: 'World 3' })[st.world] ?? '—',
       Hero: st.hero ? st.hero[0].toUpperCase() + st.hero.slice(1) + ' · level ' + st.level : '—',
       Game: st.restriction ? ({ locked:'Locked', bedtime:'Bedtime', playtime:'Daily limit reached' })[st.restriction]
         : st.playing ? 'Playing' : 'Idle',
