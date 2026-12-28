@@ -14,7 +14,6 @@ const submit = (form, fn) => form.addEventListener('submit', async e => { e.prev
 const btn = (text, fn, quiet = true) => { const b = el('button', text, { type: 'button', className: quiet ? 'quiet' : '' }); press(b, fn); return b; };
 
 function kids() {
-  $('w3-channel').textContent = family.channel === 'live' ? '' : 'Test project.';
   $('w3-kids').replaceChildren(...family.children.map(c => {
     const card = el('article', undefined, { className: 'w3-kid' }), t = c.seat && tablet(c.seat.device), facts = el('ul', undefined, { className: 'w3-facts' });
     facts.append(el('li', plural(c.stars, 'star', 'stars')), el('li', plural(c.mastered, 'lesson mastered', 'lessons mastered')), el('li', c.lastAnswer ? 'Last learned ' + when.format(new Date(c.lastAnswer)) : 'No answers yet'));
